@@ -5,15 +5,19 @@ on:
       - opened
 jobs:
   assign-label:
+    permissions: #read-all #write-all
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - name: Assign label
       #////ssue_title="${{ github.event.issue.title }}"      instead of issue_title but TITLE         
         env:
           TITLE: ${{ github.event.issue.title }}
+        if: contains(env.TITLE, 'bug')
         run: |
           if [[ "$TITLE" == *"bug"* ]]; then
           echo "Issue is about a bug!"
           else
           echo "Issue is not about a bug"
           fi
+          #
